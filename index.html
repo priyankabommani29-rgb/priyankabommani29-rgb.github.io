@@ -100,19 +100,22 @@ nav a:hover{color:var(--ink);background:var(--soft)}
       <svg viewBox="0 0 600 400" role="img" aria-labelledby="mapt">
         <title id="mapt">Four skill lines — Data and AI, Cloud and DevOps, Software, Operations — meeting at one interchange</title>
         <g class="lines" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
-          <path d="M40 340H160L300 200" stroke="var(--amber)"/>
-          <path d="M30 60H160L300 200L440 340H570" stroke="var(--red)"/>
-          <path d="M30 200H570" stroke="var(--blue)"/>
-          <path d="M300 30V370" stroke="var(--green)"/>
+          <path id="l-ops" data-l="ops" d="M40 340H160L300 200" stroke="var(--amber)"/>
+          <path id="l-ai" data-l="ai" d="M30 60H160L300 200L440 340H570" stroke="var(--red)"/>
+          <path id="l-cloud" data-l="cloud" d="M30 200H570" stroke="var(--blue)"/>
+          <path id="l-sw" data-l="sw" d="M300 30V370" stroke="var(--green)"/>
         </g>
+        <g id="trains"></g>
         <g id="stops" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"></g>
+        <circle class="pulse" cx="300" cy="200" r="24" fill="none" stroke="var(--blue)" stroke-width="4"/>
         <rect x="276" y="176" width="48" height="48" rx="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
         <g id="labels"></g>
         <text class="hub" x="314" y="170" text-anchor="start">Priyanka</text>
       </svg>
       <div class="legend">
-        <span style="--c:var(--red)">Data &amp; AI</span><span style="--c:var(--blue)">Cloud &amp; DevOps</span><span style="--c:var(--green)">Software</span><span style="--c:var(--amber)">Operations</span>
+        <button type="button" data-l="ai" style="--c:var(--red)">Data &amp; AI</button><button type="button" data-l="cloud" style="--c:var(--blue)">Cloud &amp; DevOps</button><button type="button" data-l="sw" style="--c:var(--green)">Software</button><button type="button" data-l="ops" style="--c:var(--amber)">Operations</button>
       </div>
+      <p class="maphint">Tap a line to highlight it, or hover a station.</p>
     </figure>
   </div>
 </section>
@@ -297,8 +300,22 @@ nav a.on{color:var(--bg);background:var(--blue)}
 .hero h1 span{color:var(--blue)}
 .map{background:var(--bg);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--blue) 45%,transparent);border:2px solid color-mix(in srgb,var(--blue) 20%,transparent)}
 .map text{stroke:var(--bg)}
-.lines path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out forwards}
-.lines path:nth-child(2){animation-delay:.15s}.lines path:nth-child(3){animation-delay:.3s}.lines path:nth-child(4){animation-delay:.45s}
+.lines path{stroke-dasharray:900;stroke-dashoffset:900;transition:opacity .3s}
+.map.go .lines path{animation:draw 1.6s ease-out forwards}
+.map .train{opacity:0;transition:opacity .3s}.map.go .train{opacity:1;transition-delay:1.6s}
+.train rect{stroke:var(--card,#fff);stroke-width:3}
+.map svg.f .train,.map.ready .train{transition-delay:0s}
+.pulse{transform-origin:300px 200px;animation:pulse 2.2s ease-out infinite;opacity:0}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+#stops circle,#labels text{transition:opacity .3s,transform .2s}
+#stops circle{transform-box:fill-box;transform-origin:center;cursor:pointer}
+#stops circle:hover,#stops circle.hot{transform:scale(1.45);fill:var(--lime,#d4f0a5)}
+.map svg.f .lines path:not(.on),.map svg.f .train:not(.on),.map svg.f #stops circle:not(.on),.map svg.f #labels text:not(.on){opacity:.12}
+.legend button{display:flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:none;border:1px solid transparent;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;transition:background .2s,border-color .2s}
+.legend button::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c)}
+.legend button:hover,.legend button[aria-pressed=true]{background:var(--sky);border-color:var(--line)}
+.maphint{margin:2px 10px 6px;font-size:13px;color:var(--mute)}
+.map.go .lines path:nth-child(2){animation-delay:.15s}.map.go .lines path:nth-child(3){animation-delay:.3s}.map.go .lines path:nth-child(4){animation-delay:.45s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:not(.solid){background:var(--bg)}
@@ -430,6 +447,7 @@ const C={red:'var(--red)',blue:'var(--blue)',green:'var(--green)',amber:'var(--a
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // map stations: x, y, label, label x, label y, anchor
+const LK=['ai','ai','ai','ai','ai','ai','cloud','cloud','cloud','cloud','sw','sw','sw','sw','ops','ops'];
 const stops=[
  [70,60,'Pandas',70,40,'middle'],[160,60,'NumPy',160,40,'middle'],[230,130,'Scikit-learn',216,136,'end'],
  [370,270,'OpenCV',384,266,'start'],[440,340,'Gemini API',440,372,'middle'],[540,340,'Streamlit',540,322,'middle'],
@@ -437,8 +455,22 @@ const stops=[
  [300,80,'Java',314,86,'start'],[300,140,'Python',314,146,'start'],[300,280,'SQL',286,286,'end'],[300,345,'JavaScript',286,351,'end'],
  [70,340,'Google Sheets',70,372,'start'],[200,300,'Reporting',188,296,'end']
 ];
-document.getElementById('stops').innerHTML=stops.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="9"/>`).join('');
-document.getElementById('labels').innerHTML=stops.map(s=>`<text x="${s[3]}" y="${s[4]}" text-anchor="${s[5]}">${esc(s[2])}</text>`).join('');
+document.getElementById('stops').innerHTML=stops.map((s,i)=>`<circle data-l="${LK[i]}" data-i="${i}" cx="${s[0]}" cy="${s[1]}" r="9"><title>${esc(s[2])}</title></circle>`).join('');
+document.getElementById('labels').innerHTML=stops.map((s,i)=>`<text data-l="${LK[i]}" data-i="${i}" x="${s[3]}" y="${s[4]}" text-anchor="${s[5]}">${esc(s[2])}</text>`).join('');
+// trains: [line id, colour, seconds, start offset]
+const tr=[['ai','var(--red)',9,0],['ai','var(--red)',9,-4.5],['cloud','var(--blue)',7,-2],['sw','var(--green)',6,-1],['ops','var(--amber)',5,-3]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)document.getElementById('trains').innerHTML=tr.map(([l,c,d,o])=>`<g class="train" data-l="${l}"><rect x="-13" y="-8" width="26" height="16" rx="8" fill="${c}"/><animateMotion dur="${d}s" begin="${o}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#l-${l}"/></animateMotion></g>`).join('');
+const mapEl=document.querySelector('.map'),svgEl=mapEl.querySelector('svg');
+if(reduce)mapEl.classList.add('go');
+else{const mo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mapEl.classList.add('go');setTimeout(()=>mapEl.classList.add('ready'),1700);mo.disconnect()}},{threshold:.35});mo.observe(mapEl)}
+let cur=null;
+const focus=l=>{cur=l;svgEl.classList.toggle('f',!!l);svgEl.querySelectorAll('[data-l]').forEach(el=>el.classList.toggle('on',el.dataset.l===l));mapEl.querySelectorAll('.legend button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))};
+mapEl.querySelectorAll('.legend button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>focus(cur===b.dataset.l?null:b.dataset.l))});
+const lab=document.getElementById('labels');
+document.getElementById('stops').addEventListener('mouseover',e=>{const i=e.target.dataset?.i;if(i==null)return;lab.querySelectorAll('text').forEach(t=>t.style.fontWeight=t.dataset.i===i?'800':'')});
+document.getElementById('stops').addEventListener('mouseout',()=>lab.querySelectorAll('text').forEach(t=>t.style.fontWeight=''));
+document.getElementById('stops').addEventListener('click',e=>{const l=e.target.dataset?.l;if(l)focus(cur===l?null:l)});
 
 const jobs=[
  {role:'Operations Intern',co:'Supertails, Bengaluru',when:'Aug 2026 – Present',c:C.amber,pts:[
@@ -455,13 +487,13 @@ document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div class="role"><h3
 const proj=[
  {feat:1,t:'MedIntelOps',status:'Capstone · in progress, nearly complete',when:'2026 – Present',c:C.blue,url:'https://medintelops.streamlit.app/',gh:'https://github.com/priyankabommani29-rgb/MedIntelOps',
   d:'A lightweight AIOps system for monitoring and explaining LLM-based medical applications. I lead the project, owning the backend, the Streamlit command-centre dashboard and the cloud deployment.',
-  pts:['Collects telemetry from LLM medical apps and flags anomalies in latency, failures and output quality.',
-   'AI-powered root-cause analysis with explainable operational insights for each incident.',
-   'Real-time monitoring with Prometheus, retrieval over past incidents with ChromaDB, and the Gemini API for explanations.'],
-  tags:['FastAPI','Streamlit','Prometheus','ChromaDB','Gemini API','Cloud deployment']},
- {t:'MultiAI Research System',gh:'https://github.com/priyankabommani29-rgb/ResearchMind-AI',when:'Jul 2026',c:C.red,d:'An AI research assistant that automates academic paper search, summarisation and analysis.',pts:[
-  'Combines the Gemini API, arXiv and Semantic Scholar for literature retrieval and AI-generated insights.',
-  'Streamlit dashboard with paper search, research summaries, keyword extraction and citation support.'],tags:['Python','Streamlit','Gemini API','arXiv API','Semantic Scholar API']},
+  pts:['Isolation Forest anomaly detection on LLM telemetry, with SHAP showing which metrics drove each anomaly.',
+   'Hallucination detection: extracted medical claims are checked against a 5-domain medical knowledge base with an NLI model.',
+   'A RAG incident memory (ChromaDB + Sentence Transformers) grounds Gemini root-cause analysis; Prometheus exposes system metrics.'],
+  tags:['Scikit-learn','SHAP','ChromaDB','Gemini API','FastAPI','Streamlit','Prometheus']},
+ {t:'ResearchMind AI',gh:'https://github.com/priyankabommani29-rgb/ResearchMind-AI',when:'Jul 2026',c:C.red,d:'A multi-agent research assistant that turns a topic into a structured, scored research report.',pts:[
+  'Four agents work in sequence: Search finds sources with Tavily, Reader scrapes them, Writer drafts the report and Critic scores it.',
+  'Built on Gemini 2.5 Flash with a Streamlit interface and downloadable reports.'],tags:['Python','Gemini API','Tavily','BeautifulSoup','Streamlit']},
  {t:'Customer Behavior Analytics Dashboard',gh:'https://github.com/priyankabommani29-rgb/Customer-Behavior-Analytics-Dashboard',c:C.red,d:'A data analytics project that tracks customer KPIs and segments customers by behaviour, from SQL queries through to a Power BI dashboard.',tags:['Python','SQL','Pandas','Power BI','Jupyter']},
  {t:'Bestseller Analytics Dashboard',gh:'https://github.com/priyankabommani29-rgb/bestseller-analytics-dashboard',c:C.red,d:'An interactive Streamlit dashboard of bestseller book trends, with a machine-learning rating predictor built in Scikit-learn.',tags:['Python','Scikit-learn','Pandas','Plotly','Streamlit']},
  {t:'FastAPI Wallet',gh:'https://github.com/priyankabommani29-rgb/fastapi-wallet',c:C.green,d:'A REST API backend for a digital wallet, with auto-generated OpenAPI documentation.',tags:['Python','FastAPI','REST','OpenAPI']},
