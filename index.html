@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyanka B portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an IT engineering student. Visitors read about her internships, featured capstone and other projects, skills, education and awards and find links to email, LinkedIn and GitHub. The design borrows from a metro map, with coloured lines for each skill track meeting at one interchange. Also a resume site or developer portfolio.">
+<meta property="og:image" content="images/priyanka.jpg">
+<meta name="description" content="Priyanka B — B.Tech IT student in Bengaluru building data tools, AI apps and cloud pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student's first real calling card
+   IDEA a metro network map: each skill track is a coloured line, all meeting at one interchange
+   PICTURE large transit diagram in the hero; lines reappear as colour codes on projects and skills
+   COLOUR white ground, black ink, red Data & AI, blue Cloud & DevOps, green Software, amber Operations
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT laptop: name and intro top-left, map wide on the right; phone: name, map, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mute:light-dark(#5a606b,#a3a9b4);--line:light-dark(#e4e6ea,#262b33);--soft:light-dark(#f5f6f8,#161a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#21c27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px}
+.logo i{width:28px;height:28px;border-radius:50%;border:5px solid var(--ink);display:block;position:relative}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--soft)}
+
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Priyanka B</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav aria-label="Sections" id="nav">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px)}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:32em;margin:20px 0 28px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.where{display:flex;gap:8px;align-items:center;margin-bottom:18px;font-weight:600;color:var(--mute)}
+.where span{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+.map{background:var(--soft);border-radius:24px;padding:12px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font:600 17px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:5px}
+.map .hub{font-weight:800;font-size:19px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:6px 10px 4px;font-size:14px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:7px}.legend span::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c)}
+.photo{position:relative;margin:0;padding:10px;border-radius:32px;background:conic-gradient(from 200deg,var(--red),var(--amber),var(--green),var(--blue),var(--red));box-shadow:0 30px 60px -28px color-mix(in srgb,var(--blue) 70%,transparent)}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;border-radius:24px;border:6px solid var(--bg)}
+.photo figcaption{position:absolute;right:-10px;bottom:34px;background:var(--bg);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:0 12px 24px -12px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px}
+.photo figcaption i{width:12px;height:12px;border-radius:50%;background:var(--amber)}
+.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}
+.skillmap{background:var(--sky);padding-top:0}.skillmap .map{max-width:760px;margin:0 auto!important}.skillmap h2{text-align:center;font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:420px;width:100%;justify-self:center}.photo figcaption{right:10px}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <figure class="photo"><img src="images/priyanka.jpg" alt="Portrait of Priyanka B" width="800" height="1000"><figcaption><i></i>CREAM Award winner</figcaption></figure>
+    <div class="copy">
+      <p class="where"><span></span>Bengaluru, India · open to jobs</p>
+      <h1>Hi, I'm <span>Priyanka.</span></h1>
+      <p class="lede">An Information Technology student who builds <b>data dashboards</b>, <b>AI-powered apps</b> and <b>cloud deployment pipelines</b> — currently an Operations Intern at Supertails, after a Cloud/DevOps internship at MainCrafts.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn" href="Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://github.com/priyankabommani29-rgb" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/priyanka-b-350b672a6" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band skillmap" aria-label="Skill map">
+  <div class="wrap">
+    <h2>My skill map</h2>
+    <figure class="map" style="margin:0" aria-label="Skill map drawn as a metro network">
+      <svg viewBox="0 0 600 400" role="img" aria-labelledby="mapt">
+        <title id="mapt">Four skill lines — Data and AI, Cloud and DevOps, Software, Operations — meeting at one interchange</title>
+        <g class="lines" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+          <path d="M40 340H160L300 200" stroke="var(--amber)"/>
+          <path d="M30 60H160L300 200L440 340H570" stroke="var(--red)"/>
+          <path d="M30 200H570" stroke="var(--blue)"/>
+          <path d="M300 30V370" stroke="var(--green)"/>
+        </g>
+        <g id="stops" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"></g>
+        <rect x="276" y="176" width="48" height="48" rx="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+        <g id="labels"></g>
+        <text class="hub" x="314" y="170" text-anchor="start">Priyanka</text>
+      </svg>
+      <div class="legend">
+        <span style="--c:var(--red)">Data &amp; AI</span><span style="--c:var(--blue)">Cloud &amp; DevOps</span><span style="--c:var(--green)">Software</span><span style="--c:var(--amber)">Operations</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px)}
+.about p{font-size:18px;max-width:38em;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:20px;overflow:hidden;align-self:start}
+.stats div{background:var(--bg);padding:22px}
+.stats b{display:block;font-size:clamp(36px,4vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.stats span{color:var(--mute);font-weight:500}
+.stats .award{grid-column:1/-1;background:var(--amber);color:#111318}.stats .award b{font-size:clamp(26px,3vw,34px)}.stats .award span{color:#111318;opacity:.8}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+      <p>I'm in my final year of a B.Tech in Information Technology at Garden City University, Bengaluru. I like problems where data, code and infrastructure meet — turning messy spreadsheets into reports people actually use, wiring language models into tools that do real research, and shipping apps through repeatable CI/CD pipelines.</p>
+      <p>My work spans four areas: data analytics, machine learning, Python development and software engineering. I completed a Cloud/DevOps internship working on AWS and CI/CD pipelines, and I'm now an Operations Intern running operational data for a pet-care company's clinics.</p>
+    </div>
+    <div class="stats">
+      <div><b>9.7</b><span>CGPA / 10</span></div>
+      <div><b>2</b><span>Internships</span></div>
+      <div><b>9</b><span>Projects built</span></div>
+      <div><b>2027</b><span>Graduating</span></div>
+      <div class="award"><b>CREAM Award</b><span>Scholars Crown · Academics, Garden City University</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--soft)}
+.track{list-style:none;margin:0;padding:0;position:relative}
+.track::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:8px;border-radius:4px;background:linear-gradient(var(--amber) 0 50%,var(--blue) 50% 100%)}
+.track li{position:relative;padding:0 0 36px 64px}
+.track li:last-child{padding-bottom:0}
+.track li::before{content:"";position:absolute;left:3px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.role{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:baseline}
+.role h3{font-size:24px}
+.when{color:var(--mute);font-weight:600;white-space:nowrap}
+.co{font-weight:600;margin:4px 0 10px;color:var(--c)}
+.track ul{margin:0;padding-left:20px;max-width:62em}.track ul li{padding:0 0 6px}.track ul li::before{display:none}
+</style>
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="track" id="jobs"></ol>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--c)}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--mute)}
+.card ul{margin:0;padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 40px;background:var(--soft);border-color:transparent}
+.feat .status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--bg);width:max-content}
+.feat .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.feat h3{font-size:clamp(26px,3vw,34px)}
+.feat .side{display:flex;flex-direction:column;gap:12px}
+.feat .tags span{background:var(--bg)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:90%;background:var(--blue)}
+.card .more{font-weight:600;color:var(--c);text-decoration:none}.card .more:hover{text-decoration:underline}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.card .code{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;width:max-content;transition:transform .15s}
+.card .code:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;width:max-content}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid" id="proj"></div>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--soft)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+.sk div{background:var(--bg);border-radius:20px;padding:24px;border-left:8px solid var(--c)}
+.sk h3{font-size:19px;margin-bottom:12px}
+.sk p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk p span{padding:4px 10px;border-radius:8px;border:1px solid var(--line);font-size:14.5px;font-weight:500}
+</style>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.edu div{border-top:4px solid var(--ink);padding-top:18px}
+.edu h3{font-size:20px;margin-bottom:6px}
+.edu p{margin:0;color:var(--mute)}
+.edu b{display:block;margin-top:10px;font-size:22px}
+@media(max-width:760px){.edu{grid-template-columns:1fr}}
+</style>
+<section class="band" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div><h3>B.Tech, Information Technology</h3><p>Garden City University, Bengaluru<br>Oct 2023 – 2027</p><b>CGPA 9.7</b></div>
+      <div><h3>Pre-University</h3><p>Geetanjali Olympiad School, Bengaluru<br>2021 – 2023</p><b>80%</b></div>
+      <div><h3>Secondary School</h3><p>Air Force School, Bengaluru</p><b>90%</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.aw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--soft);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.aw figure{margin:0;position:relative}
+.aw img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 36px -16px rgba(0,0,0,.45)}
+.aw figcaption{position:absolute;left:14px;bottom:14px;background:var(--amber);color:#111318;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.aw .badge{width:64px;height:64px;margin-bottom:14px}
+.aw h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.aw p{margin:0;color:var(--mute);font-size:17px}
+@media(max-width:700px){.aw{grid-template-columns:1fr}}
+</style>
+<section class="band" id="awards" style="padding-top:0">
+  <div class="wrap">
+    <h2>Awards</h2>
+    <div class="aw">
+      <figure><img src="images/cream-award.jpg" alt="Priyanka holding the CREAM Award trophy at Garden City University" width="720" height="699" loading="lazy"><figcaption>Scholars Crown · Academics</figcaption></figure>
+      <div>
+        <svg class="badge" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="var(--amber)"/><circle cx="48" cy="48" r="34" fill="none" stroke="#111318" stroke-width="3" stroke-dasharray="4 5"/><path d="M26 60l-4-26 14 12 12-18 12 18 14-12-4 26z" fill="#111318"/><rect x="26" y="63" width="44" height="7" rx="3" fill="#111318"/></svg>
+        <h3>CREAM Award — Scholars Crown (Academics)</h3>
+        <p>Awarded by Garden City University for academic excellence in the B.Tech Information Technology programme.</p>
+        <p style="margin-top:12px">CGPA 9.7 / 10 across the programme so far.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
+.contact p{margin:0;font-size:18px;opacity:.8;max-width:34em}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:24px;padding:14px 20px;border-radius:14px;border:2px solid color-mix(in srgb,var(--bg) 30%,transparent);text-decoration:none;font-weight:600}
+.links a:hover{background:color-mix(in srgb,var(--bg) 10%,transparent)}
+.links small{opacity:.7;font-weight:500;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something.</h2>
+      <p>I'm open to full-time roles in data, AI and cloud engineering. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:priyankabee.18@gmail.com">Email <small>priyankabee.18@gmail.com</small></a>
+      <a href="https://www.linkedin.com/in/priyanka-b-350b672a6" target="_blank" rel="noopener">LinkedIn <small>in/priyanka-b-350b672a6</small></a>
+      <a href="https://github.com/priyankabommani29-rgb" target="_blank" rel="noopener">GitHub <small>priyankabommani29-rgb</small></a>
+    </div>
+  </div>
+</section>
+<a href="#top" class="totop" id="totop" aria-label="Back to top">↑</a>
+<footer>© <span id="yr">2026</span> Priyanka B · Bengaluru</footer>
+
+<style>
+/* colour + responsive layer */
+:root{--sky:light-dark(#eaf1ff,#121a2e);--blush:light-dark(#fff1ef,#24161a);--mint:light-dark(#e7f7ef,#10211a);--sun:light-dark(#fff6d9,#262011)}
+header{border-bottom:0;box-shadow:0 1px 0 var(--line)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:linear-gradient(90deg,var(--red) 0 25%,var(--blue) 25% 50%,var(--green) 50% 75%,var(--amber) 75%)}
+.logo i{border-color:var(--blue)}
+nav a.on{color:var(--bg);background:var(--blue)}
+.menu{display:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.menu span{width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.menu[aria-expanded=true] span:nth-child(2){opacity:0}.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:820px){.menu{display:flex}nav{display:none;width:100%;flex-direction:column;padding:6px 0 10px}nav.open{display:flex}nav a{padding:12px 14px;font-size:17px}}
+.hero{background:radial-gradient(circle at 8% 10%,color-mix(in srgb,var(--amber) 30%,transparent) 0 180px,transparent 181px),radial-gradient(circle at 96% 90%,color-mix(in srgb,var(--red) 18%,transparent) 0 220px,transparent 221px),var(--sky)}
+.hero h1 span{color:var(--blue)}
+.map{background:var(--bg);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--blue) 45%,transparent);border:2px solid color-mix(in srgb,var(--blue) 20%,transparent)}
+.map text{stroke:var(--bg)}
+.lines path{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out forwards}
+.lines path:nth-child(2){animation-delay:.15s}.lines path:nth-child(3){animation-delay:.3s}.lines path:nth-child(4){animation-delay:.45s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:not(.solid){background:var(--bg)}
+.btn:hover{box-shadow:0 8px 18px -8px color-mix(in srgb,var(--blue) 60%,transparent)}
+.stats{background:transparent;border:0;gap:12px;border-radius:0;overflow:visible}
+.stats div{border-radius:18px}
+.stats div:nth-child(1){background:var(--sky)}.stats div:nth-child(1) b{color:var(--blue)}
+.stats div:nth-child(2){background:var(--blush)}.stats div:nth-child(2) b{color:var(--red)}
+.stats div:nth-child(3){background:var(--mint)}.stats div:nth-child(3) b{color:var(--green)}
+.stats div:nth-child(4){background:var(--sun)}.stats div:nth-child(4) b{color:light-dark(#b37d00,var(--amber))}
+.stats .award{background:var(--amber)!important}
+.exp{background:var(--sky)}
+.track li::before{border-color:var(--blue)}
+.track>li{background:var(--bg);border-radius:20px;padding:24px 24px 24px 64px;margin-bottom:18px}
+.track>li::before{left:3px;top:26px}
+.track::before{top:30px;bottom:30px}
+.card{border:0;background:color-mix(in srgb,var(--c) 7%,var(--bg));box-shadow:0 1px 0 color-mix(in srgb,var(--c) 25%,transparent);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+.card::before{height:6px}
+.card h3{color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.tags span{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.card.feat{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 14%,var(--bg)),color-mix(in srgb,var(--green) 10%,var(--bg)))}
+.feat .tags span{background:var(--bg)}
+.feat .tags{margin-top:0}
+.track>li:last-child{padding-bottom:24px;margin-bottom:0}
+.skills{background:var(--mint)}
+.sk div{border-left:0;border-top:6px solid var(--c);transition:transform .2s}.sk div:hover{transform:translateY(-3px)}
+.sk p span{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+.edu div{background:var(--soft);border-radius:18px;padding:22px;border-top:6px solid var(--c,var(--ink))}
+.edu div:nth-child(1){--c:var(--blue)}.edu div:nth-child(2){--c:var(--red)}.edu div:nth-child(3){--c:var(--green)}
+.edu b{color:var(--c)}
+.aw{background:linear-gradient(120deg,var(--sun),color-mix(in srgb,var(--amber) 35%,var(--bg)))}
+.contact{background:var(--blue);color:#fff}
+.contact .links a{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+.contact .links a:hover{background:rgba(255,255,255,.2)}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;text-decoration:none;font-size:22px;font-weight:800;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:600px){
+ body{font-size:16px}
+ .hero h1{font-size:clamp(40px,12vw,56px)}
+ .map{padding:6px;border-radius:18px}
+ .map text{font-size:20px}.map .hub{font-size:21px}
+ .ctas .btn{flex:1 1 calc(50% - 10px);justify-content:center}
+ .ctas .btn.solid{flex-basis:100%}
+ .track::before{left:9px}.track>li{padding:20px 18px 20px 44px}.track>li::before{left:0;width:24px;height:24px}
+ .role h3{font-size:20px}
+ .card{padding:20px}.card h3{font-size:20px}
+ .stats div{padding:16px}
+ .contact .links a{flex-direction:column;gap:2px}
+}
+</style>
+<style>
+/* refined palette: forest green + lime highlight + coral accent, replaces the rainbow */
+:root{--deep:#0d3b33;--deep2:#12483f;--lime:#d4f0a5;--coral:light-dark(#e2553a,#ff7a5c);--blue:light-dark(#0f6b5c,#4cc2a8);--red:light-dark(#e2553a,#ff7a5c);--green:light-dark(#7aa58c,#8fc4a4);--amber:light-dark(#5b6b78,#9aa8b4);--sky:light-dark(#f2f6f3,#121a18);--card:light-dark(#ffffff,#151c1a);--line:light-dark(#e1e8e4,#26302d)}
+header::after{display:none}
+header{box-shadow:0 1px 0 var(--line)}
+.logo i{border-color:var(--deep);background:var(--lime)}
+:root[data-theme=dark] .logo i{border-color:var(--lime)}
+nav a.on{background:var(--deep);color:#fff}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-220px;border-radius:50%;border:90px solid rgba(212,240,165,.07)}
+.hero .wrap{position:relative}
+.hero h1{color:#fff}.hero h1 span{color:var(--lime)}
+.hero .lede{color:rgba(255,255,255,.75)}.hero .lede b{color:#fff}
+.where{color:rgba(255,255,255,.8)}.where span{background:var(--lime);box-shadow:0 0 0 4px rgba(212,240,165,.25)}
+.hero .btn{border-color:rgba(255,255,255,.55);background:transparent;color:#fff}
+.hero .btn:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.hero .btn.solid{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.photo{background:var(--lime);padding:8px;border-radius:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.photo img{border:0;border-radius:24px}
+.photo figcaption{background:#fff;color:var(--deep)}.photo figcaption i{background:var(--coral)}
+.skillmap{background:var(--sky);padding-top:clamp(40px,6vw,88px)}
+.map{background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px -28px rgba(13,59,51,.45)}
+.map text{stroke:var(--card)}
+.btn.solid{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] .btn.solid{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.btn:hover{box-shadow:0 8px 18px -10px rgba(13,59,51,.5)}
+.stats div:not(.award){background:var(--card)!important;border:1px solid var(--line)}
+.stats div:not(.award) b{color:var(--blue)!important}
+.stats .award{background:var(--deep)!important;border-color:var(--deep)}
+.stats .award b{color:var(--lime)!important}.stats .award span{color:rgba(255,255,255,.8)!important;opacity:1}
+.exp{background:var(--sky)}
+.track::before{background:var(--line)}
+.track>li{background:var(--card);border:1px solid var(--line)}
+.track li::before{border-color:var(--blue)}
+.co{color:var(--blue)!important}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.card::before{height:4px}
+.card h3{color:var(--ink)}
+.card:hover{box-shadow:0 18px 36px -22px rgba(13,59,51,.45)}
+.tags span{background:var(--sky);color:var(--ink)}
+.card .code{background:var(--ink)}.card .code:hover{background:var(--blue)}
+.card.feat{background:var(--deep);border-color:var(--deep);color:#fff}
+.card.feat::before{background:var(--lime)}
+.feat h3{color:#fff}.feat p{color:rgba(255,255,255,.75)}
+.feat .status{background:rgba(255,255,255,.12);color:#fff}.feat .status::before{background:var(--lime)}
+.feat .when{color:rgba(255,255,255,.7)}
+.feat .tags span{background:rgba(255,255,255,.12);color:#fff}
+.meter{background:rgba(255,255,255,.15)}.meter i{background:var(--lime)}
+.feat .btn{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.feat .btn.solid{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.skills{background:var(--sky)}
+.sk div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c)}
+.sk p span{background:var(--sky);border-color:var(--line)}
+.edu div,.edu div:nth-child(n){--c:var(--blue);background:var(--sky);border-top:4px solid var(--blue)}
+.aw{background:var(--sky);border:1px solid var(--line)}
+.aw figcaption{background:var(--lime);color:var(--deep)}
+.aw .badge circle:first-child{fill:var(--lime)}
+.contact{background:var(--deep);color:#fff}
+.contact h2{color:#fff}
+.contact .links a{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.05)}
+.contact .links a:hover{background:rgba(212,240,165,.15);border-color:var(--lime)}
+.totop{background:var(--deep)}
+.sk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.sk div,.sk div:hover{grid-column:span 2;display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;transform:none}
+.sk div:nth-child(2),.sk div:nth-child(4){grid-column:span 3}
+.sk div:nth-child(2){order:-2}.sk div:nth-child(4){order:-1}
+.sk h3{margin:0;font-size:19px;display:flex;align-items:center;gap:12px}
+.sk h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.sk div,.sk div:hover{border-top:5px solid var(--c)}
+.sk p span{font-size:15px;padding:6px 12px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk div,.sk div:hover,.sk div:nth-child(2),.sk div:nth-child(4){grid-column:span 1}.sk div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.sk{grid-template-columns:1fr}.sk div:last-child{grid-column:auto}}
+
+</style>
+<script>
+{
+const C={red:'var(--red)',blue:'var(--blue)',green:'var(--green)',amber:'var(--amber)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// map stations: x, y, label, label x, label y, anchor
+const stops=[
+ [70,60,'Pandas',70,40,'middle'],[160,60,'NumPy',160,40,'middle'],[230,130,'Scikit-learn',216,136,'end'],
+ [370,270,'OpenCV',384,266,'start'],[440,340,'Gemini API',440,372,'middle'],[540,340,'Streamlit',540,322,'middle'],
+ [80,200,'AWS',80,232,'middle'],[170,200,'Docker',170,232,'middle'],[450,200,'Jenkins',450,182,'middle'],[540,200,'CI/CD',540,182,'middle'],
+ [300,80,'Java',314,86,'start'],[300,140,'Python',314,146,'start'],[300,280,'SQL',286,286,'end'],[300,345,'JavaScript',286,351,'end'],
+ [70,340,'Google Sheets',70,372,'start'],[200,300,'Reporting',188,296,'end']
+];
+document.getElementById('stops').innerHTML=stops.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="9"/>`).join('');
+document.getElementById('labels').innerHTML=stops.map(s=>`<text x="${s[3]}" y="${s[4]}" text-anchor="${s[5]}">${esc(s[2])}</text>`).join('');
+
+const jobs=[
+ {role:'Operations Intern',co:'Supertails, Bengaluru',when:'Aug 2026 – Present',c:C.amber,pts:[
+  'Supporting daily operations by maintaining, updating and managing operational data in Google Sheets.',
+  'Working with large datasets to track operational metrics, prepare reports and keep records accurate.',
+  'Using formulas and spreadsheet functions to automate calculations, analyse data and speed up reporting.']},
+ {role:'Cloud / DevOps Intern',co:'MainCrafts Technologies, Bengaluru',when:'Jul – Nov 2026',c:C.blue,pts:[
+  'Worked on AWS cloud services, including EC2, S3, IAM and VPC, to deploy and manage cloud infrastructure.',
+  'Implemented DevOps practices with Git, Docker, Jenkins and CI/CD pipelines to automate application deployment.',
+  'Monitored cloud resources, troubleshot deployment issues, and improved system performance and reliability.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div class="role"><h3>${esc(j.role)}</h3><span class="when">${esc(j.when)}</span></div><p class="co" style="--c:${j.c}">${esc(j.co)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></li>`).join('');
+
+const proj=[
+ {feat:1,t:'MedIntelOps',status:'Capstone · in progress, nearly complete',when:'2026 – Present',c:C.blue,url:'https://medintelops.streamlit.app/',gh:'https://github.com/priyankabommani29-rgb/MedIntelOps',
+  d:'A lightweight AIOps system for monitoring and explaining LLM-based medical applications. I lead the project, owning the backend, the Streamlit command-centre dashboard and the cloud deployment.',
+  pts:['Collects telemetry from LLM medical apps and flags anomalies in latency, failures and output quality.',
+   'AI-powered root-cause analysis with explainable operational insights for each incident.',
+   'Real-time monitoring with Prometheus, retrieval over past incidents with ChromaDB, and the Gemini API for explanations.'],
+  tags:['FastAPI','Streamlit','Prometheus','ChromaDB','Gemini API','Cloud deployment']},
+ {t:'MultiAI Research System',gh:'https://github.com/priyankabommani29-rgb/ResearchMind-AI',when:'Jul 2026',c:C.red,d:'An AI research assistant that automates academic paper search, summarisation and analysis.',pts:[
+  'Combines the Gemini API, arXiv and Semantic Scholar for literature retrieval and AI-generated insights.',
+  'Streamlit dashboard with paper search, research summaries, keyword extraction and citation support.'],tags:['Python','Streamlit','Gemini API','arXiv API','Semantic Scholar API']},
+ {t:'Customer Behavior Analytics Dashboard',gh:'https://github.com/priyankabommani29-rgb/Customer-Behavior-Analytics-Dashboard',c:C.red,d:'A data analytics project that tracks customer KPIs and segments customers by behaviour, from SQL queries through to a Power BI dashboard.',tags:['Python','SQL','Pandas','Power BI','Jupyter']},
+ {t:'Bestseller Analytics Dashboard',gh:'https://github.com/priyankabommani29-rgb/bestseller-analytics-dashboard',c:C.red,d:'An interactive Streamlit dashboard of bestseller book trends, with a machine-learning rating predictor built in Scikit-learn.',tags:['Python','Scikit-learn','Pandas','Plotly','Streamlit']},
+ {t:'FastAPI Wallet',gh:'https://github.com/priyankabommani29-rgb/fastapi-wallet',c:C.green,d:'A REST API backend for a digital wallet, with auto-generated OpenAPI documentation.',tags:['Python','FastAPI','REST','OpenAPI']},
+ {t:'Multithreaded Chat Server',gh:'https://github.com/motuuuu/multithreaded-chat-server-java',when:'May – Jul 2026',c:C.green,d:'A Java socket server for many simultaneous chat clients.',pts:[
+  'Broadcast and private messaging, with username-based addressing and join/leave notifications.',
+  'Chat history saved to disk with Java file handling.'],tags:['Java','Sockets','Multithreading','File I/O']},
+ {t:'AI Agent',gh:'https://github.com/priyankabommani29-rgb/First-AI-Agent',c:C.red,d:'My first AI agent, built around LLM integration and prompt engineering to automate tasks.',tags:['JavaScript','LLMs','Prompt engineering']},
+ {t:'Hand Gesture Volume Controller',gh:'https://github.com/priyankabommani29-rgb/Gesture-Control',when:'Mar – Apr 2026',c:C.red,d:'Real-time hand tracking that controls system volume without touching anything.',pts:[
+  'Tracks hand landmarks with OpenCV and MediaPipe; finger distance sets the volume through Pycaw, and gestures also move the cursor.'],tags:['Python','OpenCV','MediaPipe','CVZone','Pycaw']},
+ {t:'Gesture-Controlled Virtual Desktop',gh:'https://github.com/priyankabommani29-rgb/Gesture-Controlled-Virtual-Desktop',c:C.red,d:'A computer-vision interface that drives a virtual desktop with hand gestures.',tags:['Python','OpenCV','MediaPipe']}
+];
+const GH='<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const tg=a=>`<div class="tags">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+document.getElementById('proj').innerHTML=proj.map(p=>p.feat?
+ `<article class="card feat" style="--c:${p.c}"><div><span class="status">${esc(p.status)}</span><h3 style="margin:12px 0 10px">${esc(p.t)}</h3><p>${esc(p.d)}</p>${ul(p.pts)}</div><div class="side"><span class="when">${esc(p.when)}</span><div class="meter" role="img" aria-label="About 90% complete"><i></i></div>${tg(p.tags)}<div class="acts">${p.url?`<a class="btn solid sm" href="${esc(p.url)}" target="_blank" rel="noopener">Open live demo</a>`:''}${p.gh?`<a class="btn sm" href="${esc(p.gh)}" target="_blank" rel="noopener">${GH}View code</a>`:''}</div></div></article>`:
+ `<article class="card" style="--c:${p.c}"><div class="top"><h3>${esc(p.t)}</h3>${p.when?`<span class="when">${esc(p.when)}</span>`:''}</div><p>${esc(p.d)}</p>${ul(p.pts)}${tg(p.tags)}${p.gh?`<a class="code" href="${esc(p.gh)}" target="_blank" rel="noopener">${GH}View code on GitHub</a>`:''}</article>`).join('');
+
+const sk=[
+ ['Languages',C.green,['Java','Python','SQL (Postgres)','JavaScript','HTML / CSS']],
+ ['Data Science & AI',C.red,['Pandas','NumPy','Scikit-learn','Matplotlib','Plotly','Machine Learning','Data Analysis','Data Visualization']],
+ ['Cloud & DevOps',C.blue,['AWS (EC2, S3, IAM, VPC)','Docker','Jenkins','CI/CD','Git']],
+ ['Libraries & APIs',C.red,['OpenCV','MediaPipe','CVZone','Pycaw','REST APIs','Google Gemini API','FastAPI','Streamlit']],
+ ['Tools',C.amber,['GitHub','VS Code','Power BI','Microsoft Excel','Google Sheets','Postman']]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,c,l])=>`<div style="--c:${c}"><h3>${esc(h)}</h3><p>${l.map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>`).join('');
+
+const mb=document.getElementById('menu'),nv=document.getElementById('nav');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.tagName==='A'){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const links=[...nv.querySelectorAll('a')],tt=document.getElementById('totop');
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>spy.observe(x));
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
